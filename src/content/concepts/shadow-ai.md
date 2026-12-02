@@ -19,6 +19,8 @@ eps:
     t: "7:35"
   - ep: "kovacs"
     t: "8:11"
+  - ep: "soproni"
+    t: "18:33"
 ---
 
 Amikor munkatársak vállalati adatokat töltenek fel nem engedélyezett, ingyenes AI-eszközökbe — governance- és titoksértési kockázat. A KPMG-nél pont ezért kötelező egy hosszú biztonsági jóváhagyási folyamat minden olyan AI-eszköznél, ami ügyféladatot érinthet.
@@ -28,3 +30,5 @@ A Szauer–Páli–Ficsór-adás vendégei szerint nincs olyan cég, ahol a munk
 Bancsics Ferenc azt tapasztalja, hogy az egészségügytől a kormányzaton át a gazdaság számos területéig a dolgozók maguktól kezdenek AI-eszközöket használni, és határidős szorításban akár érzékeny céges adatokat is feltöltenek, hogy a modell prezentációt készítsen belőlük. Szerinte az előremenekülés a megoldás: amint felmerül, hogy a munkatársak AI-t használnának, a vezetésnek gyorsan oktatást kell szerveznie a lehetőségekről és a veszélyekről. Szabó Kitti a két szélsőség ütközésére figyelmeztet: a felhasználó mindig a leggyorsabb, legegyszerűbb megoldást keresi, az információbiztonsági szakember pedig mindent letiltana. A kettő között kell megtalálni azt a pontot, ahol a munkatárs megkapja a hatékony eszközöket, de a biztonság sem omlik be.
 
 Kovács Zoltán kiberbiztonsági szakértő egy nagy amerikai technológiai cégnél dolgozik, ahol a munkatársak a cégtől kapnak saját AI-ügynököt az adminisztratív feladatokhoz. A gond szerinte akkor kezdődik, ha valaki a munkájához a saját, nem a vállalat által előfizetett AI-ját állítja szolgálatba, mert így információ kerülhet ki a cégtől.
+
+Soproni Tamás, Terézváros polgármestere egy nagy magyar cégnél dolgozó ismerőse példáját hozza: ott mindenkinek van céges AI-előfizetése, de a választott eszközt annyira nem szeretik, hogy a munkatársak visszamennek a saját ChatGPT-jükhöz, és abba töltik fel akár a cég üzleti tervét is. Az önkormányzat ezért a hivatal modernizálása mellett képzést és osztályonkénti hozzáférést tervez a saját AI-eszközökhöz. Soproni szerint az AI-adatvédelem még messze nem épült be úgy a hazai intézmények mindennapjaiba, ahogy a GDPR.
