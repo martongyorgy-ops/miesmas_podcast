@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MI és más adventi naptár</title>
+<meta name="description" content="24 sütiablak, mögöttük 24 beszélgetés az MI és más podcast idei adásaiból. Minden decemberi napon kinyílik egy új.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:site_name" content="MI és más">
+<meta property="og:title" content="MI és más adventi naptár">
+<meta property="og:description" content="24 sütiablak, mögöttük 24 beszélgetés az MI és más podcast idei adásaiból. Minden decemberi napon kinyílik egy új.">
+<meta property="og:url" content="https://www.miesmas.hu/adventi-naptar/">
+<meta property="og:image" content="https://www.miesmas.hu/images/mi-es-mas-og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: meleg, ünnepi, de visszafogott; a műsor saját hangja
+   IDEA: kartonból nyomtatott adventi naptár, perforált ablakokkal egy téli éjszakai tájon
+   PICTURE: a naptártábla maga, havas dombokkal, csillagokkal, egy rádiómikrofon-fenyővel
+   COLOUR and TYPE: a műsor éjkék alapja, krémszínű kartonablakok, narancs számok; Montserrat + Inter
+   LAYOUT: rövid fejléc, alatta a teljes naptár; kattintásra kártya nyílik az adással */
+:root{color-scheme:dark;--sky:#101746;--sky2:#1d2a6b;--paper:#FAF7F0;--paper2:#EFE8D8;--ink:#0E1545;--soft:#474D6B;--amber:#E07A35;--amberD:#B8501A;--snow:#F5F6FC;--muted:#B9BEDF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--snow);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.scene{position:relative;padding:clamp(22px,4vw,48px) max(4vw,14px) 0;background:radial-gradient(ellipse at 70% -10%,#2c3c8c 0,transparent 55%),linear-gradient(#0b1140,var(--sky2) 70%,#24337a);overflow:hidden}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.back{position:relative;display:block;max-width:1100px;margin:0 auto 14px;color:var(--muted);font:600 14px Inter,sans-serif;text-decoration:none}.back:hover{color:#fff}
+.head{position:relative;max-width:1100px;margin:0 auto 22px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px}
+h1{font:800 clamp(30px,5vw,50px)/1.05 Montserrat,sans-serif;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lead{margin:8px 0 0;color:var(--muted);max-width:52ch}
+.today{font:600 15px Montserrat,sans-serif;color:var(--paper);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.board{position:relative;max-width:1100px;margin:0 auto;padding:clamp(12px,2vw,22px);background:linear-gradient(160deg,#25357f,#16205a);border-radius:18px 18px 0 0;box-shadow:0 -1px 0 rgba(255,255,255,.15) inset,0 30px 60px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(92px,12vw,132px);grid-auto-flow:dense;gap:clamp(8px,1.2vw,14px)}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.cell{position:relative;perspective:900px;border-radius:10px;background:#0a0f33;box-shadow:inset 0 3px 10px rgba(0,0,0,.6)}
+.inside{position:absolute;inset:0;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;background:radial-gradient(circle at 30% 20%,rgba(224,122,53,.35),transparent 60%),#121a52;overflow:hidden}
+.inside b{font:800 clamp(13px,1.4vw,16px)/1.15 Montserrat,sans-serif;color:var(--paper)}
+.inside span{font-size:13px;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.door{position:absolute;inset:0;border:0;border-radius:10px;cursor:pointer;background:linear-gradient(145deg,var(--paper),var(--paper2));color:var(--ink);transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1),box-shadow .3s;box-shadow:0 2px 0 #d8cfb9,0 6px 14px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font:800 clamp(28px,4vw,46px) Montserrat,sans-serif;outline-offset:3px;backface-visibility:hidden}
+.door::before{content:"";position:absolute;inset:7px;border:1.5px dashed rgba(14,21,69,.18);border-radius:6px}
+.door .n{color:var(--amberD)}
+.door{flex-direction:column;gap:4px}
+.ics{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(2px,.6vw,8px);position:relative}
+.ic{width:clamp(34px,4vw,48px);height:clamp(34px,4vw,48px);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.n2 .ic{width:clamp(28px,3.2vw,40px);height:clamp(28px,3.2vw,40px)}
+.w2 .ic{width:clamp(32px,3.8vw,46px);height:clamp(32px,3.8vw,46px)}.w2 .main{width:clamp(42px,5.4vw,64px);height:clamp(42px,5.4vw,64px)}
+.h2:not(.w2) .ics{flex-direction:column}.h2:not(.w2) .ic{width:clamp(30px,3.6vw,44px);height:clamp(30px,3.6vw,44px)}.h2:not(.w2) .main{width:clamp(40px,5vw,58px);height:clamp(40px,5vw,58px)}
+.w2.h2 .ic{width:clamp(42px,5.2vw,62px);height:clamp(42px,5.2vw,62px)}.w2.h2 .main{width:clamp(60px,8vw,96px);height:clamp(60px,8vw,96px)}
+.w2.h2 .n4{max-width:clamp(100px,12.5vw,146px)}
+.door .n{line-height:1}
+.door{background:radial-gradient(circle,rgba(90,40,10,.18) 1px,transparent 1.5px) 3px 5px/11px 13px,radial-gradient(ellipse at 40% 35%,var(--c1),var(--c2) 75%,var(--c3));box-shadow:inset 0 0 0 1px rgba(90,40,10,.25),inset 0 -6px 12px rgba(90,40,10,.35),0 6px 14px rgba(0,0,0,.35)}
+.tl .door{--c1:#E2AA6C;--c2:#CB8A49;--c3:#A9672F}.td .door{--c1:#CF9456;--c2:#B0703A;--c3:#8A5226}
+.so,.so .door,.so .inside{border-radius:50%}
+.door::before{inset:8px;border-color:#FFF8EE;opacity:.9}
+.sr .door::before{border-radius:12px}.so .door::before{border-radius:50%}
+.p1 .door::before{border:2px dashed #FFF8EE}.p2 .door::before{border:3px dotted #FFF8EE}.p3 .door::before{border:4px double #FFF8EE}
+.p4 .door::before{border:2px solid #FFF8EE;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 5.5px rgba(217,52,43,.9)}
+.door .n{color:#FFF8EE;text-shadow:0 1px 0 rgba(110,50,15,.7),0 2px 4px rgba(0,0,0,.25)}
+.door small{color:#FFF8EE}
+.sr .door{border-radius:16px}
+.cell.locked .door{filter:saturate(.75) brightness(1.3) contrast(.82)}
+.door small{color:#FAF7F0}
+.door small{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:500 12px Inter,sans-serif;color:var(--soft)}
+.door:focus-visible{outline:3px solid #FFA466}
+.cell.locked .door{cursor:default}
+.cell.today .door{box-shadow:0 0 0 3px #FFA466,0 0 26px rgba(255,164,102,.55)}
+.cell.open .door{transform:rotateY(-104deg);box-shadow:none;pointer-events:none}
+.cell.open .inside{cursor:pointer}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.hills{display:block;width:100%;height:clamp(60px,9vw,110px);margin-top:-2px}
+.foot{background:#E9EEF8;color:var(--ink);padding:0 max(4vw,14px) 34px;text-align:center;font-size:15px}
+.foot p{margin:0 auto;max-width:70ch;color:var(--soft)}
+.foot a{color:var(--amberD);font-weight:600}
+dialog{border:0;padding:0;max-width:min(560px,94vw);width:100%;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(6,10,40,.7);backdrop-filter:blur(3px)}
+.card{padding:clamp(22px,4vw,34px)}
+.day{font:800 14px Montserrat,sans-serif;color:var(--amberD)}
+.card h2{font:800 clamp(22px,3vw,28px)/1.15 Montserrat,sans-serif;margin:6px 0 12px;text-wrap:balance}
+.who{font-weight:600;margin:0}.role{margin:0 0 14px;color:var(--soft);font-size:15px}
+.teaser{margin:0 0 16px}
+blockquote{margin:0 0 20px;padding:12px 16px;background:#F3ECDF;border-radius:10px;font-style:italic;color:#2a3060}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer}
+.btn.main{background:var(--amberD);border-color:var(--amberD);color:#fff}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:26px;color:var(--soft);cursor:pointer}
+.note{margin:14px 0 0;font-size:13px;color:var(--soft)}
+@media(max-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:104px}.head{align-items:start}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="santa" viewBox="0 0 48 48"><path d="M13 22C14 10 26 5 35 11l3 9z" fill="#D9342B" stroke="#FFF8EE" stroke-width="1.6"/><circle cx="38.5" cy="21" r="3.2" fill="#FFF8EE"/><circle cx="24" cy="27" r="8" fill="none" stroke="#FFF8EE" stroke-width="2"/><path d="M14.5 27c0 9 4.5 15 9.5 15s9.5-6 9.5-15c-2 3-5 4-9.5 4s-7.5-1-9.5-4z" fill="#FFF8EE"/><rect x="12" y="20" width="24" height="5" rx="2.5" fill="#FFF8EE"/><circle cx="20.5" cy="27.5" r="1.3" fill="#FFF8EE"/><circle cx="27.5" cy="27.5" r="1.3" fill="#FFF8EE"/><circle cx="24" cy="31" r="1.7" fill="#D9342B"/></symbol>
+<symbol id="branch" viewBox="0 0 48 48"><path d="M6 40L40 8" stroke="#FFF8EE" stroke-width="2.2" stroke-linecap="round"/><g stroke="#2E8B57" stroke-width="3.4" stroke-linecap="round"><path d="M12 34l-5-1M12 34l1 5M17 29l-6-1M17 29l1 6M22 24l-6-1M22 24l1 6M27 19l-6-1M27 19l1 6M32 14l-5-1M32 14l1 5M37 10l-4-1M37 10l1 4"/></g><circle cx="26" cy="30" r="3.4" fill="#D9342B" stroke="#FFF8EE" stroke-width="1"/><circle cx="31.5" cy="27" r="3" fill="#D9342B" stroke="#FFF8EE" stroke-width="1"/><circle cx="27" cy="24.5" r="2.6" fill="#D9342B" stroke="#FFF8EE" stroke-width="1"/></symbol>
+<symbol id="bauble" viewBox="0 0 48 48"><path d="M24 4v6" stroke="#FFF8EE" stroke-width="2"/><rect x="20" y="9" width="8" height="5" rx="1" fill="#FFF8EE"/><circle cx="24" cy="28" r="14" fill="#D9342B" stroke="#FFF8EE" stroke-width="2"/><path d="M10.5 26l4.5 3 4.5-3 4.5 3 4.5-3 4.5 3 4.5-3" stroke="#FFF8EE" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="17" cy="34" r="1.6" fill="#FFF8EE"/><circle cx="24" cy="36" r="1.6" fill="#FFF8EE"/><circle cx="31" cy="34" r="1.6" fill="#FFF8EE"/></symbol>
+<symbol id="star" viewBox="0 0 48 48"><path d="M24 4l5.6 12 13 1.5-9.7 8.8 2.7 12.8L24 32.5l-11.6 6.6 2.7-12.8-9.7-8.8 13-1.5z" fill="none" stroke="#FFF8EE" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="23" r="3" fill="#D9342B"/><g fill="#2E8B57"><circle cx="24" cy="9.5" r="1.6"/><circle cx="38" cy="19" r="1.6"/><circle cx="10" cy="19" r="1.6"/><circle cx="33" cy="35" r="1.6"/><circle cx="15" cy="35" r="1.6"/></g></symbol>
+<symbol id="gift" viewBox="0 0 48 48"><rect x="8" y="20" width="32" height="22" rx="2" fill="#2E8B57" stroke="#FFF8EE" stroke-width="2"/><rect x="6" y="14" width="36" height="8" rx="2" fill="#2E8B57" stroke="#FFF8EE" stroke-width="2"/><rect x="21" y="14" width="6" height="28" fill="#D9342B"/><path d="M24 14c-3-7-11-8-10-3s10 3 10 3zM24 14c3-7 11-8 10-3s-10 3-10 3z" fill="#D9342B" stroke="#FFF8EE" stroke-width="1.4"/></symbol>
+<symbol id="cane" viewBox="0 0 48 48"><path d="M20 44V16a8 8 0 0 1 16 0v3" stroke="#FFF8EE" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M20 40v-4M20 30v-4M20 20v-3M24 9.5l3-1.4M33 9.5l-2.6 2" stroke="#D9342B" stroke-width="7"/></symbol>
+<symbol id="tree" viewBox="0 0 48 48"><path d="M24 6l-11 14h6l-9 11h7l-8 9h30l-8-9h7l-9-11h6z" fill="#2E8B57" stroke="#FFF8EE" stroke-width="1.8" stroke-linejoin="round"/><rect x="21" y="40" width="6" height="5" fill="#FFF8EE"/><circle cx="24" cy="6" r="3" fill="#F5C84C"/><path d="M17 23q7 4 14-1M14 33q10 5 20-1" stroke="#FFF8EE" stroke-width="1.6" fill="none"/><circle cx="20" cy="29" r="2" fill="#D9342B"/><circle cx="29" cy="28" r="2" fill="#F5C84C"/><circle cx="25" cy="37" r="2" fill="#D9342B"/></symbol>
+<symbol id="bell" viewBox="0 0 48 48"><path d="M12 34c3-3 4-7 4-13a8 8 0 0 1 16 0c0 6 1 10 4 13z" fill="none" stroke="#FFF8EE" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 35h28" stroke="#FFF8EE" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="40" r="3" fill="#D9342B"/><path d="M24 11c-4-5-11-4-9 0s9 0 9 0zM24 11c4-5 11-4 9 0s-9 0-9 0z" fill="#2E8B57" stroke="#FFF8EE" stroke-width="1.2"/><path d="M17 26h14" stroke="#FFF8EE" stroke-width="1.6" stroke-dasharray="2 2.5"/></symbol>
+<symbol id="flake" viewBox="0 0 48 48"><g stroke="#FFF8EE" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19M19 7l5 4 5-4M19 41l5-4 5 4M7 20l6-1 2-6M41 28l-6 1-2 6M7 28l6 1 2 6M41 20l-6-1-2-6"/></g><circle cx="24" cy="24" r="3" fill="#D9342B"/></symbol>
+<symbol id="ginger" viewBox="0 0 48 48"><path d="M24 42S7 32 7 19.5A9 9 0 0 1 24 15a9 9 0 0 1 17 4.5C41 32 24 42 24 42z" fill="#D9342B" stroke="#FFF8EE" stroke-width="2"/><path d="M24 36S13 29 13 20.8A5 5 0 0 1 24 19.5a5 5 0 0 1 11 1.3C35 29 24 36 24 36z" fill="none" stroke="#FFF8EE" stroke-width="1.6" stroke-dasharray="2.5 2.5"/></symbol>
+<symbol id="man" viewBox="0 0 48 48"><path d="M24 4a6 6 0 0 1 4.6 9.9H36a3 3 0 0 1 0 6h-6.5l1.5 8.5 4.8 9.4a3 3 0 0 1-5.3 2.8L24 31.5l-6.5 9.1a3 3 0 0 1-5.3-2.8l4.8-9.4 1.5-8.5H12a3 3 0 0 1 0-6h7.4A6 6 0 0 1 24 4z" fill="none" stroke="#FFF8EE" stroke-width="2" stroke-linejoin="round"/><circle cx="22" cy="9.5" r="1.1" fill="#FFF8EE"/><circle cx="26" cy="9.5" r="1.1" fill="#FFF8EE"/><circle cx="24" cy="18.5" r="1.7" fill="#D9342B"/><circle cx="24" cy="23.5" r="1.7" fill="#2E8B57"/><path d="M15 17.5l-2 1M33 17.5l2 1" stroke="#FFF8EE" stroke-width="1.5"/><path d="M19 15.5l5 2.2 5-2.2" stroke="#D9342B" stroke-width="2" fill="none"/></symbol>
+<symbol id="topper" viewBox="0 0 48 48"><path d="M24 2c1.6 6 3 11 3 17h-6c0-6 1.4-11 3-17z" fill="#F5C84C" stroke="#FFF8EE" stroke-width="1.2"/><rect x="20" y="18.5" width="8" height="3" rx="1.5" fill="#FFF8EE"/><circle cx="24" cy="29" r="8.5" fill="#D9342B" stroke="#FFF8EE" stroke-width="1.6"/><path d="M15.8 28l2.7 2 2.7-2 2.8 2 2.7-2 2.7 2 2.7-2" stroke="#FFF8EE" stroke-width="1.6" fill="none"/><rect x="20" y="36.5" width="8" height="2.6" rx="1.3" fill="#FFF8EE"/><path d="M20.5 39h7l1.6 7h-10.2z" fill="#F5C84C" stroke="#FFF8EE" stroke-width="1.2"/></symbol>
+</defs></svg>
+<div class="scene">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <a class="back" href="/">← miesmas.hu</a>
+  <header class="head">
+    <div>
+      <h1>MI és más adventi naptár</h1>
+      <p class="lead">Minden decemberi napra egy ablak, mögötte egy beszélgetés az év adásaiból, közérthetően a mesterséges intelligenciáról.</p>
+    </div>
+    <div class="today" id="today"></div>
+  </header>
+  <main class="board"><div class="grid" id="grid"></div></main>
+  <svg class="hills" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 50 C200 10 360 80 600 40 S1000 0 1200 45 V110 H0Z" fill="#cfd8ee"/>
+    <path d="M0 75 C240 45 420 100 700 70 S1050 40 1200 72 V110 H0Z" fill="#E9EEF8"/>
+  </svg>
+</div>
+<footer class="foot">
+  <p>A naptár ablakai december 1-jétől 24-ig, napról napra nyílnak. Az összes adás meghallgatható a <a href="/epizodok/">miesmas.hu</a> oldalon, a Spotify-on és a YouTube-on.<br>MI és más - közérthetően a mesterséges intelligenciáról. Műsorvezető: Márton György.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="card">
+    <button class="x" id="close" aria-label="Bezárás">×</button>
+    <div class="day" id="dd"></div>
+    <h2 id="dt"></h2>
+    <p class="who" id="dg"></p>
+    <p class="role" id="dr"></p>
+    <p class="teaser" id="dx"></p>
+    <blockquote id="dq"></blockquote>
+    <div class="btns" id="db"></div>
+  </div>
+</dialog>
+
+<script>
+{
+const DATA = [{"d": 1, "id": "molnar", "g": "Molnár László", "r": "meteorológus", "t": "A 42 fok még nem a plafon: forró nyarak és szélsőségesen hideg telek várnak ránk", "x": "Hogyan jósol időjárást a mesterséges intelligencia, és miért pont a soha nem látott szélsőségekkel van a legtöbb gondja? Az év egyik legtöbbet hallgatott adása, ideális nyitány a hideg napokra.", "q": "A mesterséges intelligencia modell nem a múltban keres majd alternatívát egy olyan példátlan eseményre, amivel még soha nem találkoztunk.", "yt": "https://www.youtube.com/watch?v=fVpuP5fWQ7Q", "sp": "https://open.spotify.com/episode/7w6Xt3dtOOWh4flQkaj1Tx"}, {"d": 2, "id": "soproni", "g": "Soproni Tamás", "r": "Terézváros (Budapest VI. kerület) polgármestere", "t": "Betiltotta az AI-képeket a kerület. Mi van a döntés mögött?", "x": "Terézváros polgármestere arról beszél, mire szól pontosan a tilalom, miért nem ír AI-jal, és miért aggasztja, hogy a chatbot mindig a felhasználónak ad igazat.", "q": "Nem is szeretném, hogy valaha a világon legyen bármilyen olyan politikai döntéshozó szerv, ahol az AI hozza a döntéseket.", "yt": "https://www.youtube.com/watch?v=5Q5_PV5V5Fk&list=PL45N3BwKew0MrUDwiW2QrFO9JCQJUppLy&index=2", "sp": "https://open.spotify.com/episode/0ZFqBgaXVVcseg5ScXDQ70?si=80d68fc725cb4897"}, {"d": 3, "id": "petak", "g": "Dr. Peták István", "r": "rákkutató, a Genomate Health és az Oncompass Medicine alapítója", "t": "Magyar világsiker: nyerésre állunk a rák ellen?", "x": "Egy magyar fejlesztésű rendszer a daganatos betegek génhibái alapján rangsorolja a lehetséges terápiákat. Hol tart ma az MI a gyógyításban?", "q": "A rendszer lemodellez egy molekuláris onkológus logikáját, csak sokkal nagyobb adatbázison, mint amit egy ember át tud látni.", "yt": "https://www.youtube.com/watch?v=kZ2H81sUCUA", "sp": "https://open.spotify.com/episode/142dOCvm0I3f4SdbSocsXX"}, {"d": 4, "id": "borbely", "g": "Borbély Imre", "r": "Cube Football, adatelemző", "t": "Foci-vb és az MI: Messi az adatok szerint is elképesztő?", "x": "Mit árulnak el a várható gólok és a várható veszély modelljei egy játékos valódi értékéről? Sportelemzés adatokkal, focirajongóknak és kívülállóknak.", "q": "Az XG az mindig átlagot néz - pont arra lett kitalálva, hogy aki felül tudja teljesíteni, az egy nagyon jó befejező.", "yt": "https://www.youtube.com/watch?v=fMyNhICsI9o", "sp": "https://open.spotify.com/episode/4xVCl0Tiz288wbHx5xIUFO"}, {"d": 5, "id": "kert", "g": "Kert Attila", "r": "az Euronews budapesti irodájának vezetője", "t": "„Engem már váltott le az MI”", "x": "Az Euronews budapesti irodavezetője arról, miben segít az MI az újságírásban, és mit nem vesz át soha: a terepmunkát, a nyomozást és a bizalmi forrásokat.", "q": "A mesterséges intelligencia nem forrás, hanem forrásoknak a gyűjteménye vagy válogatása.", "yt": "https://www.youtube.com/watch?v=Af8OJSVj-NU", "sp": "https://open.spotify.com/episode/6KLyVcdYOw18u67L5LYgGx"}, {"d": 6, "id": "eva", "g": "Éva, a robot és Csizmazia Tibor", "r": "az EnjoyRobotics oktatórobotja, illetve a cég vezérigazgatója", "t": "Humanoid az oktatásban, és a stúdióban", "x": "Mikulás napján különleges vendég: Éva, az EnjoyRobotics oktatórobotja élőben beszélget. Milyen legyen egy humanoid, hogy ne ijesszen meg senkit?", "q": "Valahol a monitor és az ember között helyezkedem el, egy sajátos fémes perspektívával.", "yt": "https://www.youtube.com/watch?v=0JEdckLvdGQ", "sp": "https://open.spotify.com/episode/6jOx9LO9kn9P9t3YADp8GW"}, {"d": 7, "id": "volgyesi", "g": "Dr. Völgyesi Gabriella", "r": "AI szakjogász, a Unique énekesnője", "t": "Zeneipar az MI árnyékában", "x": "AI szakjogász és a Unique énekesnője egy személyben. A szerzői jog és a generatív MI ütközéséről, a szintetikus zenéről és a nagy nemzetközi perekről.", "q": "Gyakorlatilag el lett lopva a digitálisan elérhető összes szerzői mű - engedélyt erre nem adtak, díjat nem kaptak érte.", "yt": "https://www.youtube.com/watch?v=n3sE6DmPufo", "sp": ""}, {"d": 8, "id": "koren", "g": "Koren Balázs", "r": "tanár, digitális oktatási szakember, a ProSuli szakmai vezetője", "t": "Mire és hogyan tanít az MI?", "x": "A ProSuli szakmai vezetője egy meglepő megfigyeléssel: aki jó választ akar a ChatGPT-től, annak újra teljes mondatokban kell fogalmaznia. Egy korábbi kedvenc az archívumból.", "q": "Amikor jó eredményt szeretnék kapni a ChatGPT-től, akkor újra teljes mondatokba kell fogalmaznom - visszakanyarodtunk oda, hogy ezek a dolgok megint fontossá váltak.", "yt": "https://www.youtube.com/watch?v=VDIO3dI83mQ", "sp": ""}, {"d": 9, "id": "piketthy", "g": "Pikéthy Árpád", "r": "IBM Magyarország Country Manager", "t": "Mi az a kvantum-számítástechnika, és tényleg feltöri a kódjainkat?", "x": "Az IBM Magyarország vezetője közérthetően magyarázza el, miért nem csak egy gyorsabb számítógépről van szó, és mit jelent ez a gyógyszerkutatástól a titkosításig.", "q": "A kvantumszámítástechnika nem egy még gyorsabb autó, hanem a repülő - egy teljesen más dimenzió nyílik meg.", "yt": "https://www.youtube.com/watch?v=DSHFTmsx-VU", "sp": "https://open.spotify.com/episode/2GF13PFcBkvKgettWvVgJS?si=84dd4d513a904ce0"}, {"d": 10, "id": "mozsgai", "g": "Mozsgai József", "r": "állattenyésztő mérnök, a Mozsi Major gazdája, a Daisy állattartási szoftver fejlesztője", "t": "Informatikusból gazda: okos állattartás a Mozsi Majorban", "x": "Tíz év nagyvállalati informatika után vissza a legelőre. Hogyan segíti a technológia a limousin tenyészmarhák gondozását, és miért a gépnek kell értenie az emberhez?", "q": "Nem kell, hogy a felhasználó értsen az informatikához, az informatikának kell értenie a felhasználóhoz.", "yt": "https://www.youtube.com/watch?v=vD_oXDEph74&list=PL45N3BwKew0MrUDwiW2QrFO9JCQJUppLy&index=1", "sp": "https://open.spotify.com/episode/4LvDygd2nGeokQPWDu0zvP?si=e8c38c9cf7b145f6"}, {"d": 11, "id": "tari", "g": "Tari Annamária", "r": "pszichoanalitikus", "t": "MI a baj? A digitális kor csapdái", "x": "Pszichoanalitikus nézőpont: honnan ered a mesterséges intelligenciához kötődő szorongás, és mit kezdhetünk vele a hétköznapokban.", "q": "A mesterséges intelligencia egy kicsit ellenséges ágensként jelenik meg az életünkben, aki felborít nagyon sok mindent.", "yt": "https://www.youtube.com/watch?v=I0V3rvtlUAQ", "sp": ""}, {"d": 12, "id": "dalos", "g": "Dalos-Kovács Gabriella", "r": "AI stratégiai tanácsadó, HTE alelnök", "t": "Új sztárszakma: mi az az AI Officer, és miért kell minden cégnek?", "x": "Gyakorlati útmutató az AI-bevezetéshez: adatstratégia, kockázatkezelés és az AI-nagykövetek szerepe abban, hogy a kollégák is megbarátkozzanak az új eszközökkel.", "q": "Az AI-al hihetetlen hype van, és reményeket táplálunk, de egyfajta kockázatot is kinyitunk a cégben, és ezeket menedzselni kell.", "yt": "https://www.youtube.com/watch?v=R6IoM_yz0Yk", "sp": "https://open.spotify.com/episode/3EWcGVQWC0Lzj2GWXks4XK"}, {"d": 13, "id": "herbaly", "g": "Herbály István", "r": "MKIK Innovációs Szakmai Bizottság elnöke, ipari informatikai cégvezető", "t": "Kockás füzeten nem fut a GPT", "x": "Az MKIK innovációs bizottságának elnöke arról, miért bukik el olyan gyakran a vállalati AI-bevezetés, mit tehet reálisan egy magyar kis- és középvállalat, és mi az a shadow AI.", "q": "A kockás füzeten nehezen fut egy GPT - aminek nincs meg az alapadata, abból nem lehet hatékonyságot növelni.", "yt": "https://www.youtube.com/watch?v=1toefjfazB4&list=PL45N3BwKew0MrUDwiW2QrFO9JCQJUppLy&index=1", "sp": "https://open.spotify.com/episode/5A1ZvF5ftRjFLOJALD2oOm?si=da0dbd655fa3484e"}, {"d": 14, "id": "kovacs", "g": "Kovács Zoltán", "r": "kiberbiztonsági szakértő", "t": "Közeledik az AI-apokalipszis, vagy csak a média fújja fel?", "x": "Egy kiberbiztonsági szakértő józan válasza: nem a terminátoroktól kell tartani. Akkor mitől?", "q": "Nem attól ijednék meg, hogy ezek a rendszerek tényleg elkezdik gyártani a terminátorokat, hanem attól, hogy emberek megnyomják a gombot, akik nem etikus hackerek.", "yt": "https://www.youtube.com/watch?v=lctKdHBpkgI&list=PL45N3BwKew0MrUDwiW2QrFO9JCQJUppLy&index=1", "sp": "https://open.spotify.com/episode/55BMMLTHo5jhgN4NQHGJfB?si=694d7addc58d4ed4"}, {"d": 15, "id": "lantos", "g": "Dr. Lantos Zoltán", "r": "EU digitális egészség fejlesztési vezető, Semmelweis Egyetem tanszékvezető", "t": "Az egészségügyi adataink a mi kezünkben", "x": "Az európai egészségadattér arról szól, hogy mi magunk rendelkezhessünk az egészségügyi adatainkkal, akár országhatárokon túl is. Mit hoz ez a betegeknek?", "q": "Minden természetes személynek lesznek olyan jogai, amit gyakorolnia kell tudnia - meg tudja nézni, ki használta az adatait.", "yt": "https://www.youtube.com/watch?v=x9jZaOsxkZE", "sp": ""}, {"d": 16, "id": "fulop", "g": "Fülöp Hajnalka", "r": "újságíró, digitáliskészség-fejlesztő (\"kütyűjogsi\")", "t": "Mesterséges intelligencia és kütyük a családban", "x": "A „kütyüjogsi” ötletgazdája a családi MI-használatról: promptolási alapok kezdőknek, adatvédelem, és hogy mikor adjunk eszközt a gyerekek kezébe. Egy korábbi kedvenc az archívumból.", "q": "Az, hogy mi használjuk a mesterséges intelligenciát és ne fordítva, ahhoz az kell, hogy magunkat minél jobban ismerjük.", "yt": "https://www.youtube.com/watch?v=OkOaYMZQV9c", "sp": ""}, {"d": 17, "id": "szabo-bancsics", "g": "Szabó Kitti, Bancsics Ferenc", "r": "Szabó Kitti: a Smartopert Kft. alapító-ügyvezetője, okosotthon-szakértő · Bancsics Ferenc: a Hírközlési és Informatikai Tudományos Egyesület (HTE) elnöke", "t": "Okosabbak lesznek az otthonaink, vagy mi leszünk okosabbak?", "x": "Egy okosotthon-szakértő és a 77 éves Hírközlési és Informatikai Tudományos Egyesület elnöke ugyanarra jut: a gondolkodást semmilyen eszköz nem veszi le a vállunkról.", "q": "Az okos otthonoknál és az AI-használatnál is az a legnehezebb, hogy nem ússzuk meg a gondolkodást.", "yt": "https://www.youtube.com/watch?v=fktO1rTbQKk&list=PL45N3BwKew0MrUDwiW2QrFO9JCQJUppLy&index=1", "sp": "https://open.spotify.com/episode/0xwyeHYpxI8v8zPBWAd2fK?si=551b0bd89e2841d5"}, {"d": 18, "id": "david-peter", "g": "Dr. Dávid Péter", "r": "AI-fintech szakjogász", "t": "Ki felelős, ha az AI hibázik?", "x": "Jogi útmutató nem csak jogászoknak: az AI Act kockázati szintjei, a shadow AI veszélyei és az MI-vel készült alkotások körüli bizonytalanság.", "q": "A napvégén mi vagyunk a felelősek mindenért, amit beletöltünk a mesterséges intelligenciába.", "yt": "https://www.youtube.com/watch?v=p9f7QKjA9u0", "sp": "https://open.spotify.com/episode/5jgldm9ZmGUbpPDrj8Om2j"}, {"d": 19, "id": "zvara", "g": "Zvara Szabolcs", "r": "szervezetfejlesztő tréner, a villanyautosok.hu újságírója", "t": "Amíg vezetett, az AI-ügynöke megírta az előadását", "x": "Egy óra az M4-esen, és a laptopon közben elkészült egy teljes prezentáció. Egy szervezetfejlesztő tréner arról, mit tud ma egy AI-ügynök, és mit a vezető.", "q": "Te vezetőként a kommunikációddal humán operációs rendszereket programozol.", "yt": "https://www.youtube.com/watch?v=PclC9bBoVZA&list=PL45N3BwKew0MrUDwiW2QrFO9JCQJUppLy&index=1", "sp": "https://open.spotify.com/episode/34ybGvVNyI76j2ffMxs09j?si=b9f02c42dfc14451"}, {"d": 20, "id": "andersen", "g": "Andersen Dávid", "r": "WeRobots AI, kommunikációs vezető", "t": "A bizalom ára: elhisszük, amit az MI-korszakban látunk, hallunk?", "x": "Mi a különbség egy nyelvi modell és egy valódi AI-ügynök között? Az ügynök tervez, cselekszik, és utána ellenőrzi is magát.", "q": "Egy nyelvi modell egy válaszmotor - egy AI-ügynök már cselekedni is tud.", "yt": "https://www.youtube.com/watch?v=pGGd4klxJh0", "sp": ""}, {"d": 21, "id": "pinter2", "g": "Pintér Róbert", "r": "szociológus, információstársadalom-kutató, a Budapesti Corvinus Egyetem docense", "t": "Miért nem tudjuk elképzelni a jó jövőt?", "x": "Tavaly megígérte, hogy visszajön a kutatás eredményeivel. Itt van: a fiatalok részletesen látják a rossz jövőket, a jót viszont alig. Az év legrövidebb napjára egy kis jövőkép.", "q": "A negatív jövőket plasztikusan, részletesen el tudják képzelni, de amikor egy hosszú távú pozitív jövőt kérünk tőlük, a többség nem igazán tudja ezt elképzelni.", "yt": "https://www.youtube.com/watch?v=yKYpQmXvRug&list=PL45N3BwKew0MrUDwiW2QrFO9JCQJUppLy&index=2", "sp": "https://open.spotify.com/episode/3GbUIuZWDjF1srW8nxgmb5?si=c59c09f67bdc4b17"}, {"d": 22, "id": "sarkadi", "g": "Sarkadi Balázs", "r": "a Bankrupt zenekar énekes-basszusgitárosa", "t": "Punkzenekar az algoritmus ellen", "x": "A harminc éve működő Bankrupt énekes-basszusgitárosa az új, Skynet című dalukról és arról, miért nem lesz séf, aki megvesz egy menüt.", "q": "Ennyi erővel veszek egy Big Mac menüt, és szólítsatok séfnek ezen túl.", "yt": "https://www.youtube.com/watch?v=FGDAREAiNfw&list=PL45N3BwKew0MrUDwiW2QrFO9JCQJUppLy&index=1", "sp": "https://open.spotify.com/episode/4KrjZgeHgwl8j4tg0QQoCu?si=4ca831cedf694adf"}, {"d": 23, "id": "torok", "g": "Török Balázs", "r": "AI-szakértő, digitálismarketing-szakértő, a „Ki alakít kit? Emberek maradunk az AI-korszakban?” című könyv szerzője", "t": "Ki alakít kit? Emberek és gépek", "x": "Lehet-e AI-jal könyvet írni, és miért jobb, ha a lecsóreceptnél előbb az AI kérdez minket? Török Balázs első könyvéről.", "q": "Úgyhogy a lemaradás miatt írtam a könyvet, hogy hátha az emberek elkezdenek kicsit máshogy gondolkodni az AI-jal való kapcsolatukról.", "yt": "https://www.youtube.com/watch?v=JxxubqSiDX0&list=PL45N3BwKew0MrUDwiW2QrFO9JCQJUppLy&index=1", "sp": "https://open.spotify.com/episode/56RMCpnZ2IqFIa4IV5rTbA?si=3295befa4f66499d"}, {"d": 24, "id": "velegi", "g": "Dr. Velegi Dorottya és Pásztor Tibor", "r": "akadálymentesítési jogász, ill. a Vakok és Gyengénlátók Hermina Egyesületének IT oktatója", "t": "Helyettünk lát: egy vak pár és az MI", "x": "Szentestére egy szívmelengető beszélgetés arról, hogyan segítik az okosszemüvegek és a képleíró eszközök a látássérülteket, és hol hagyják cserben őket.", "q": "Ez egy \"mondom, amit hallani akarsz\" típusú mesterséges intelligencia, ami arra lett kitalálva, hogy támogasson, és nem arra, hogy utasítson.", "yt": "https://www.youtube.com/watch?v=U_FAueX2qE0", "sp": ""}];
+const SUF = {"1": "jén", "2": "án", "3": "án", "4": "én", "5": "én", "6": "án", "7": "én", "8": "án", "9": "én", "10": "én", "11": "én", "12": "én", "13": "án", "14": "én", "15": "én", "16": "án", "17": "én", "18": "án", "19": "én", "20": "án", "21": "én", "22": "én", "23": "án", "24": "én"};
+const LOOK = {1:'branch 1 o l',2:'bauble+bauble 2 r d',3:'bell 3 o d',4:'tree+tree 4 r l',5:'cane 2 o l',6:'gift+santa*+gift 1 r d',7:'star+tree+bauble+flake 3 r l',8:'man 4 o d',9:'bauble 1 o l',10:'gift+gift 2 r d',11:'flake 3 o d',12:'ginger+ginger 4 r l',13:'star 2 o d',14:'bell 1 r l',15:'branch+bauble*+branch 4 r d',16:'cane+star*+cane 3 r l',17:'man+man 1 o l',18:'star+cane*+star 2 r d',19:'flake+flake 4 o l',20:'bell+bell 3 r d',21:'branch 2 o d',22:'bauble+tree*+bauble 4 r l',23:'tree 1 o d',24:'bauble+topper*+bauble 3 r l'};
+const LAYOUT = [7,"w2 h2",19,"",2,"",13,"",22,"h2",10,"",3,"",16,"w2",1,"",24,"w2 h2",9,"",5,"",14,"",20,"h2",6,"w2",11,"",17,"",4,"",21,"",8,"",15,"w2",12,"",23,"",18,"w2"];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now = new Date();
+const preview = location.hash === '#elonezet';
+const yr = 2026;
+const unlocked = d => preview || now >= new Date(yr, 11, d);
+const isToday = d => now.getFullYear() === yr && now.getMonth() === 11 && now.getDate() === d;
+let opened = [];
+try { opened = JSON.parse(localStorage.getItem('miesmas-advent') || '[]'); } catch (e) {}
+const save = () => { try { localStorage.setItem('miesmas-advent', JSON.stringify(opened)); } catch (e) {} };
+const byDay = Object.fromEntries(DATA.map(e => [e.d, e]));
+const grid = document.getElementById('grid');
+let cells = '';
+for (let i = 0; i < LAYOUT.length; i += 2) {
+  const d = LAYOUT[i], e = byDay[d], cls = LAYOUT[i+1];
+  const st = (unlocked(d) ? (opened.includes(d) ? ' open' : '') : ' locked') + (isToday(d) ? ' today' : '');
+  cells += `<div class="cell ${cls}${st} ${LOOK[d].split(' ').slice(1).map((v,j)=>['p','s','t'][j]+v).join(' ')}" data-d="${d}">
+    <div class="inside" role="button" tabindex="-1" aria-label="${esc(e.g)}"><b>${esc(e.g)}</b><span>${esc(e.t)}</span></div>
+    <button class="door" aria-label="December ${d}."><span class="ics n${LOOK[d].split(' ')[0].split('+').length}">${LOOK[d].split(' ')[0].split('+').map(n => `<svg class="ic${n.endsWith('*') ? ' main' : ''}"><use href="#${n.replace('*','')}"/></svg>`).join('')}</span><span class="n">${d}</span></button>
+  </div>`;
+}
+grid.innerHTML = cells;
+const t = document.getElementById('today');
+t.textContent = preview ? 'Előnézet: minden ablak nyitva'
+  : (now.getMonth() === 11 && now.getDate() <= 24 && now.getFullYear() === yr) ? `Ma december ${now.getDate()}. van` : (now < new Date(yr,11,1) ? 'December 1-jén indul' : 'Minden ablak nyitva');
+const dlg = document.getElementById('dlg'), $ = id => document.getElementById(id);
+function show(d) {
+  const e = byDay[d];
+  $('dd').textContent = `December ${d}.` + (d === 24 ? ' · Szenteste' : '');
+  $('dt').textContent = e.t; $('dg').textContent = e.g; $('dr').textContent = e.r;
+  $('dx').textContent = e.x; $('dq').textContent = '„' + e.q + '”';
+  let b = `<a class="btn main" href="/epizod/${esc(e.id)}/">Meghallgatom</a>`;
+  if (e.sp) b += `<a class="btn" href="${esc(e.sp)}">Spotify</a>`;
+  b += `<a class="btn" href="${esc(e.yt)}">YouTube</a>`;
+  $('db').innerHTML = b;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+}
+grid.addEventListener('click', ev => {
+  const c = ev.target.closest('.cell'); if (!c) return;
+  const d = +c.dataset.d;
+  if (c.classList.contains('locked')) {
+    c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+    t.textContent = `Ez a süti még sül, december ${d}-${SUF[d]} lesz kész`;
+    return;
+  }
+  if (!c.classList.contains('open')) {
+    c.classList.add('open');
+    if (!opened.includes(d)) { opened.push(d); save(); }
+    setTimeout(() => show(d), 550);
+  } else show(d);
+});
+$('close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', ev => { if (ev.target === dlg) dlg.close(); });
+window.addEventListener('hashchange', () => location.reload());
+
+const cv = document.getElementById('snow'), cx = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let flakes = [];
+function size() {
+  cv.width = cv.clientWidth; cv.height = cv.clientHeight;
+  flakes = Array.from({length: Math.round(cv.width / 14)}, () => ({x: Math.random()*cv.width, y: Math.random()*cv.height, r: Math.random()*1.8+.6, s: Math.random()*.5+.2}));
+}
+const ro = new ResizeObserver(size); ro.observe(cv);
+function tick() {
+  cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = 'rgba(255,255,255,.75)';
+  for (const f of flakes) {
+    if (!still) { f.y += f.s; f.x += Math.sin(f.y / 40) * .3; if (f.y > cv.height) { f.y = -4; f.x = Math.random()*cv.width; } }
+    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.3); cx.fill();
+  }
+  if (!still) requestAnimationFrame(tick);
+}
+size(); tick();
+}
+</script>
+</body>
+</html>
