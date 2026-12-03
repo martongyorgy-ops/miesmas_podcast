@@ -28,10 +28,14 @@ function catName(key: string) {
 }
 const { Content } = await render(latest);
 
-// Aktualitások: a főoldalon a legutóbbi 3 hír, a többi a /hirek/ oldalon
+// Aktualitások: a főoldalon a kitűzött hír(ek) + a legutóbbiak, összesen 3; a többi a /hirek/ oldalon
+const PINNED = ['2026-10-16-ismerkedes-az-mi-vel'];
 const allNews = (await getCollection('news')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const pinnedNews = allNews.filter((n) => PINNED.includes(n.id));
+const shownNews = [...allNews.filter((n) => !PINNED.includes(n.id)).slice(0, 3 - pinnedNews.length), ...pinnedNews];
 const latestNews = await Promise.all(
-  allNews.slice(0, 3).map(async (item) => ({ item, Body: (await render(item)).Content }))
+  shownNews.map(async (item) => ({ item, Body: (await render(item)).Content }))
+);
 );
 const newsDate = (d: string) => new Date(d).toLocaleDateString('hu-HU', { year: 'numeric', month: 'short', day: 'numeric' });
 function spotifyEmbedUrl(url) {
