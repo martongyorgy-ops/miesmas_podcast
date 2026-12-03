@@ -36,7 +36,6 @@ const shownNews = [...allNews.filter((n) => !PINNED.includes(n.id)).slice(0, 3 -
 const latestNews = await Promise.all(
   shownNews.map(async (item) => ({ item, Body: (await render(item)).Content }))
 );
-);
 const newsDate = (d: string) => new Date(d).toLocaleDateString('hu-HU', { year: 'numeric', month: 'short', day: 'numeric' });
 function spotifyEmbedUrl(url) {
   const match = url.match(/episode\/([a-zA-Z0-9]+)/);
