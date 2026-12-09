@@ -21,6 +21,8 @@ eps:
     t: "8:11"
   - ep: "soproni"
     t: "18:33"
+  - ep: "halasz-malnay"
+    t: "33:00"
 ---
 
 Amikor munkatársak vállalati adatokat töltenek fel nem engedélyezett, ingyenes AI-eszközökbe — governance- és titoksértési kockázat. A KPMG-nél pont ezért kötelező egy hosszú biztonsági jóváhagyási folyamat minden olyan AI-eszköznél, ami ügyféladatot érinthet.
@@ -32,3 +34,5 @@ Bancsics Ferenc azt tapasztalja, hogy az egészségügytől a kormányzaton át 
 Kovács Zoltán kiberbiztonsági szakértő egy nagy amerikai technológiai cégnél dolgozik, ahol a munkatársak a cégtől kapnak saját AI-ügynököt az adminisztratív feladatokhoz. A gond szerinte akkor kezdődik, ha valaki a munkájához a saját, nem a vállalat által előfizetett AI-ját állítja szolgálatba, mert így információ kerülhet ki a cégtől.
 
 Soproni Tamás, Terézváros polgármestere egy nagy magyar cégnél dolgozó ismerőse példáját hozza: ott mindenkinek van céges AI-előfizetése, de a választott eszközt annyira nem szeretik, hogy a munkatársak visszamennek a saját ChatGPT-jükhöz, és abba töltik fel akár a cég üzleti tervét is. Az önkormányzat ezért a hivatal modernizálása mellett képzést és osztályonkénti hozzáférést tervez a saját AI-eszközökhöz. Soproni szerint az AI-adatvédelem még messze nem épült be úgy a hazai intézmények mindennapjaiba, ahogy a GDPR.
+
+Dr. Halász Rita szerint a DigitalTech EDIH ChatGPT-, Gemini- és Claude-képzései a legsikeresebbek közé tartoznak. Ennek egyik oka, hogy a cégek belátták: nem szerencsés, ha a munkatárs a saját előfizetésével vagy ingyenes modelljével dolgozik. Céges szabályzatban érdemes rögzíteni azt is, hogy például mobilon, levelekből összeszedett anyagokból ne készüljön gyorsan riport a cégvezetőnek, ha abban a cég pénzügyi mutatói is szerepelnek. Málnay Barnabás statisztikával támasztja alá a jelenséget: az Eurostat szerint 2025-ben a tíz főnél nagyobb magyar vállalkozásoknak mindössze tíz százaléka használt AI-t, az uniós átlag húsz százalék volt, miközben a magánemberek jóval nagyobb arányban használják. A különbség egy része éppen árnyék-AI lehet, amelyről a cégvezető sem tud.
